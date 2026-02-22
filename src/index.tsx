@@ -2,7 +2,6 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { serveStatic } from 'hono/cloudflare-workers'
 import { setCookie, getCookie, deleteCookie } from 'hono/cookie'
-import { html } from 'hono/html'
 
 type Bindings = {
   DB: D1Database
@@ -168,21 +167,19 @@ const themeScript = `
   })();
 `
 
-function renderPage(title: string, body: string, scripts = '') {
-  return html`<!DOCTYPE html>
+function renderPage(title: string, body: string, scripts = ''): string {
+  return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>${title} – GastosMes</title>
+  <title>${title} \u2013 GastosMes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-  <style>
-    ${baseStyles}
-  </style>
+  <style>${baseStyles}</style>
   <script>${themeScript}</script>
 </head>
 <body>
